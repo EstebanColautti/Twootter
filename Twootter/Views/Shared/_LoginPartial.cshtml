@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<ul class="nav-auth">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item"><span class="nav-hello">@User.Identity?.Name</span></li>
+    <li class="nav-item">
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="~/" method="post">
+            <button type="submit" class="btn btn-accent">Cerrar sesión</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item"><a class="btn btn-accent" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a></li>
+    <li class="nav-item"><a class="btn btn-outline" asp-area="Identity" asp-page="/Account/Register">Registrarse</a></li>
+}
+</ul>

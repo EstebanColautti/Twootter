@@ -1,0 +1,46 @@
+@model IEnumerable<Twootter.Models.Post>
+@{
+    ViewData["Title"] = "Inicio";
+}
+<section class="feed-header">
+    <div class="feed-actions">
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <a class="btn btn-accent" asp-controller="Posts" asp-action="Create">Nueva publicación</a>
+            <a class="btn btn-outline" asp-area="Identity" asp-page="/Account/Manage/Index">Cuenta</a>
+        }
+        else
+        {
+            <a class="btn btn-accent" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+            <a class="btn btn-outline" asp-area="Identity" asp-page="/Account/Register">Registrarse</a>
+        }
+    </div>
+</section>
+<section class="feed-list">
+    @foreach (var p in Model)
+    {
+        <article class="post-card">
+            <div class="post-meta">
+                <span class="post-author">@p.Owner?.UserName</span>
+                <span class="post-time">@p.CreatedAtUtc.ToLocalTime().ToString("g")</span>
+                @if (p.IsEdited)
+                {
+                    <span class="post-edited">editado</span>
+                }
+            </div>
+            <div class="post-content">
+                @p.Content
+            </div>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                var canEdit = (p.OwnerId == User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value) && (DateTime.UtcNow - p.CreatedAtUtc <= TimeSpan.FromMinutes(5));
+                if (canEdit)
+                {
+                    <div class="post-actions">
+                        <a class="btn btn-mini" asp-controller="Posts" asp-action="Edit" asp-route-id="@p.Id">Editar</a>
+                    </div>
+                }
+            }
+        </article>
+    }
+</section>

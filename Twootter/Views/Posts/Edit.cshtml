@@ -1,0 +1,29 @@
+@model Twootter.Models.Post
+@{
+    ViewData["Title"] = "Editar publicación";
+}
+<h1>Editar publicación</h1>
+<form asp-action="Edit" method="post" class="form">
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label for="Content">Mensaje</label>
+        <textarea id="Content" name="Content" maxlength="140" required class="input textarea">@Model.Content</textarea>
+        <span class="char-counter" data-max="140">0 / 140</span>
+        <span asp-validation-for="Content" class="text-danger"></span>
+    </div>
+    <div class="form-actions">
+        <a class="btn btn-outline" asp-controller="Home" asp-action="Index">Cancelar</a>
+        <button type="submit" class="btn btn-accent">Guardar</button>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const ta = document.getElementById('Content');
+        const cc = document.querySelector('.char-counter');
+        const max = parseInt(cc.getAttribute('data-max'));
+        function u() { cc.textContent = ta.value.length + ' / ' + max; }
+        ta.addEventListener('input', u);
+        u();
+    </script>
+}

@@ -1,0 +1,69 @@
+
+:root{
+  --bg:#0e0f13;
+  --panel:#171923;
+  --muted:#9aa2b1;
+  --text:#f2f3f5;
+  --accent:#7c4dff;
+  --accent-2:#a68cff;
+  --danger:#ff6b6b;
+  --border:#23283a;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Times New Roman", Times, serif;
+  background:linear-gradient(180deg,#0c0d11 0%, #0e0f13 20%, #10131a 100%);
+  color:var(--text);
+}
+.container{max-width:960px;margin:0 auto;padding:24px}
+.site-header{
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:saturate(140%) blur(8px);
+  background:rgba(16,18,26,0.75);border-bottom:1px solid var(--border)
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:28px;font-weight:700;text-decoration:none;color:var(--text);letter-spacing:1px}
+.nav-auth{display:flex;gap:12px;align-items:center;list-style:none;margin:0;padding:0}
+.nav-hello{opacity:.85}
+.content{min-height:70vh}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;background:transparent;color:var(--text)}
+.btn-accent{background:linear-gradient(90deg,var(--accent),var(--accent-2));border-color:transparent}
+.btn-outline{border-color:var(--border)}
+.btn-mini{padding:6px 10px;border-radius:8px;border:1px solid var(--border)}
+.feed-header{padding:12px 0}
+.feed-actions{display:flex;gap:12px}
+.feed-list{display:grid;gap:16px}
+.post-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.post-meta{display:flex;gap:12px;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+.post-author{font-weight:700;color:var(--text)}
+.post-edited{padding:3px 8px;border:1px solid var(--border);border-radius:999px;font-size:12px;opacity:.8}
+.post-content{font-size:20px;line-height:1.35}
+.post-actions{margin-top:8px}
+.form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.form-group{display:grid;gap:8px}
+.input{width:100%;padding:12px 14px;border-radius:12px;background:#0f1117;border:1px solid var(--border);color:var(--text);outline:none}
+.input:focus{border-color:var(--accent)}
+.textarea{min-height:120px;resize:vertical}
+.form-actions{display:flex;gap:10px;justify-content:flex-end}
+.char-counter{font-size:12px;color:var(--muted);text-align:right}
+.text-danger{color:var(--danger)}
+a{color:var(--accent)}
+a.btn, a.btn:visited, .btn.btn-accent, .btn.btn-accent:visited { color: var(--text) !important; }
+.btn a{ color: var(--text) !important }
+main.container form{display:grid;gap:16px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+main.container form .form-group{display:grid;gap:8px}
+main.container input[type=text],
+main.container input[type=password],
+main.container input[type=email],
+main.container input[type=number],
+main.container select{
+  width:100%;padding:12px 14px;border-radius:12px;background:#0f1117;border:1px solid var(--border);color:var(--text);outline:none
+}
+main.container input:focus, main.container select:focus{border-color:var(--accent)}
+main.container .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:1px solid transparent;color:var(--text);padding:10px 16px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+main.container .btn-secondary, main.container .btn-outline-primary{border:1px solid var(--border);background:transparent;color:var(--text);padding:10px 16px;border-radius:999px}
+.validation-summary-errors, .validation-summary-valid{color:var(--danger)}
+main.container a{color:var(--accent)}
